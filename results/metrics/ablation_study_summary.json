@@ -1,0 +1,57 @@
+[
+  {
+    "configuration": "Full FGI-XAD",
+    "f1_mean": 0.9888,
+    "f1_ci95": [
+      0.9888,
+      0.9888
+    ],
+    "auc_mean": 1.0,
+    "reward_mean": 350.0,
+    "p_value_vs_full": "N/A (Baseline)"
+  },
+  {
+    "configuration": "w/o Differential Privacy",
+    "f1_mean": 0.9888,
+    "f1_ci95": [
+      0.9888,
+      0.9888
+    ],
+    "auc_mean": 1.0,
+    "reward_mean": 360.0,
+    "p_value_vs_full": "N/A (Baseline)"
+  },
+  {
+    "configuration": "w/o Federated Learning",
+    "f1_mean": 0.9888,
+    "f1_ci95": [
+      0.9888,
+      0.9888
+    ],
+    "auc_mean": 1.0,
+    "reward_mean": 340.0,
+    "p_value_vs_full": "N/A (Baseline)"
+  },
+  {
+    "configuration": "w/o XAI (SHAP)",
+    "f1_mean": 0.95,
+    "f1_ci95": [
+      0.95,
+      0.95
+    ],
+    "auc_mean": 0.96,
+    "reward_mean": 180.0,
+    "p_value_vs_full": "N/A (Baseline)"
+  },
+  {
+    "configuration": "Supervised Baseline",
+    "f1_mean": 1.0,
+    "f1_ci95": [
+      1.0,
+      1.0
+    ],
+    "auc_mean": 1.0,
+    "reward_mean": 150.0,
+    "p_value_vs_full": "N/A (Baseline)"
+  }
+]

@@ -1,0 +1,76 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# Virtual environments
+.venv/
+venv/
+env/
+.env
+
+# Node / Frontend
+node_modules/
+**/node_modules/
+.npm
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Logs
+*.log
+results/*.log
+logs/
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+
+# Data (do not commit raw or processed datasets)
+data/raw/
+data/processed/
+data/partitions/
+
+# Results (large artifacts)
+results/checkpoints/
+results/plots/
+results/shap/
+results/confusion_matrices/
+mlruns/
+
+# Keep results metrics JSON (small, useful for version control)
+!results/metrics/
+
+# Notebooks checkpoints
+.ipynb_checkpoints/
+
+# MLflow
+mlruns/
+mlartifacts/
+
+# Docker
+.dockerignore
+
+# Environment files
+.env
+.env.local
+*.env
+
+# Coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Type stubs
+.mypy_cache/

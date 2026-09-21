@@ -1,0 +1,35 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# FGI-XAD  Base Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+
+# Reproducibility
+seed: 42
+
+# Compute device: "cpu" | "cuda" | "mps" | "auto"
+# "auto" selects cuda > mps > cpu in that priority order
+device: auto
+
+# Paths  (relative to project root)
+paths:
+  data_raw: data/raw
+  data_processed: data/processed
+  data_partitions: data/partitions
+  results: results
+  checkpoints: results/checkpoints
+  plots: results/plots
+  shap_plots: results/shap
+  confusion_matrices: results/confusion_matrices
+  mlflow_uri: mlruns         # local MLflow tracking store
+
+# Logging
+logging:
+  level: INFO                # DEBUG | INFO | WARNING | ERROR
+  format: json               # json | console
+  log_file: results/fgi_xad.log
+
+# Experiment naming
+experiment:
+  name: fgi_xad
+  tags:
+    project: FGI-XAD
+    version: "0.1.0"

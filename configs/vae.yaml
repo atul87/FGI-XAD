@@ -1,0 +1,54 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# FGI-XAD  LSTM-VAE Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+
+model:
+  name: lstm_vae
+
+  # Input / sequence shape
+  sequence_length: 10           # number of timesteps per sample (1 for tabular mode)
+  input_size: 60                # number of features (matches cicids top_k_features)
+
+  # Encoder
+  encoder:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+    bidirectional: false
+
+  # Latent space
+  latent:
+    size: 32
+
+  # Decoder
+  decoder:
+    hidden_size: 128
+    num_layers: 2
+    dropout: 0.2
+
+  # VAE loss
+  loss:
+    reconstruction: mse         # mse | bce
+    beta: 1.0                   # KL weight (β-VAE)
+
+# Training
+training:
+  epochs: 50
+  batch_size: 256
+  learning_rate: 1.0e-3
+  optimizer: adam
+  weight_decay: 1.0e-5
+  gradient_clip: 1.0
+  early_stopping:
+    enabled: true
+    patience: 10
+    monitor: val_loss
+
+# Anomaly thresholding
+threshold:
+  method: youden                # youden | percentile | fixed
+  percentile: 95                # used when method: percentile
+  fixed_value: null             # used when method: fixed
+
+# Training regime: train on normal traffic only
+train_on_normal_only: true

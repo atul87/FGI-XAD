@@ -1,0 +1,87 @@
+{
+  "global_rankings": [
+    [
+      "Bwd IAT Max",
+      0.17925728047896214
+    ],
+    [
+      "Flow IAT Min",
+      0.17668986083495736
+    ],
+    [
+      "Fwd Packet Length Min",
+      0.17409138348073944
+    ],
+    [
+      "Flow IAT Max",
+      0.16935128938289543
+    ],
+    [
+      "Total Length of Fwd Packets",
+      0.16828490853250558
+    ],
+    [
+      "Fwd Packet Length Max",
+      0.16813309228651396
+    ],
+    [
+      "Bwd IAT Std",
+      0.1671396717717394
+    ],
+    [
+      "Bwd IAT Mean",
+      0.16675897858603253
+    ],
+    [
+      "Flow IAT Mean",
+      0.1590389133260211
+    ],
+    [
+      "Fwd IAT Min",
+      0.15809685296654963
+    ],
+    [
+      "Bwd IAT Total",
+      0.15291703660332806
+    ],
+    [
+      "Fwd Packet Length Std",
+      0.1479605672873778
+    ],
+    [
+      "Bwd Packet Length Mean",
+      0.1440534413248225
+    ],
+    [
+      "Fwd IAT Std",
+      0.13795828950167827
+    ],
+    [
+      "Total Backward Packets",
+      0.13707957848282376
+    ]
+  ],
+  "sample_top_features": [
+    [
+      "Fwd Packet Length Min",
+      0.5781010576772087
+    ],
+    [
+      "Flow Packets/s",
+      0.5329121601823215
+    ],
+    [
+      "Bwd Packet Length Std",
+      0.5229204275932224
+    ],
+    [
+      "Bwd IAT Max",
+      0.41421205051144716
+    ],
+    [
+      "Flow IAT Min",
+      0.36407152669327075
+    ]
+  ],
+  "drl_state_vector_norm": 1.0
+}

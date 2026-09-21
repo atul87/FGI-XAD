@@ -1,0 +1,33 @@
+{
+  "dataset": "synthetic",
+  "seed": 42,
+  "raw_shape": [
+    5000,
+    31
+  ],
+  "train_samples": 3499,
+  "val_samples": 750,
+  "test_samples": 751,
+  "n_features_original": 30,
+  "n_features_selected": 25,
+  "train_attack_rate": 0.20005715918833952,
+  "val_attack_rate": 0.2,
+  "test_attack_rate": 0.19973368841544606,
+  "num_clients": 5,
+  "iid_client_sizes": [
+    699,
+    699,
+    699,
+    699,
+    703
+  ],
+  "dirichlet_alpha": 0.5,
+  "dirichlet_client_sizes": [
+    281,
+    279,
+    734,
+    904,
+    1301
+  ],
+  "elapsed_seconds": 0.25
+}

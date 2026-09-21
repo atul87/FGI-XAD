@@ -1,0 +1,32 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# FGI-XAD  Federated Learning Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+
+strategy: fedavg               # fedavg | fedprox | fedopt
+
+server:
+  num_rounds: 20
+  min_fit_clients: 2           # minimum clients that must participate in each fit round
+  min_evaluate_clients: 2
+  min_available_clients: 2
+  fraction_fit: 1.0            # fraction of available clients to sample per round
+  fraction_evaluate: 1.0
+
+client:
+  local_epochs: 3
+  batch_size: 256
+  learning_rate: 1.0e-3
+  optimizer: adam              # adam | sgd
+
+# FedProx mu (only used when strategy: fedprox)
+fedprox:
+  mu: 0.01
+
+# Communication cost tracking
+communication:
+  track_bytes: true            # log parameter payload size per round
+
+# Simulation settings (Flower virtual client engine)
+simulation:
+  num_cpus: 2                  # CPUs per virtual client
+  num_gpus: 0.0                # GPU fraction per virtual client (0.0 = CPU-only)

@@ -1,0 +1,13 @@
+{
+  "episodes": 20,
+  "final_reward": 331.0,
+  "eval_total_reward": 380.0,
+  "action_distribution": {
+    "0": 76,
+    "1": 24,
+    "2": 0,
+    "3": 0,
+    "4": 0
+  },
+  "mean_reward_last_10": 323.55
+}

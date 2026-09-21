@@ -1,0 +1,46 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# FGI-XAD  WADI Dataset Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+
+dataset:
+  name: WADI
+  raw_dir: data/raw/WADI
+  processed_dir: data/processed/wadi
+  partitions_dir: data/partitions/wadi
+
+  file_pattern: "*.csv"
+  label_column: "Attack LABLE (1:No Attack, -1:Attack)"
+  label_mode: binary
+  benign_label: "1"               # WADI uses 1 for normal, -1 for attack
+
+  drop_columns:
+    - "Date"
+    - "Time"
+
+  splits:
+    train: 0.70
+    val:   0.15
+    test:  0.15
+
+  stratify: true
+
+  feature_selection:
+    method: variance_mutual_info
+    variance_threshold: 0.001
+    top_k_features: null
+
+  preprocessing:
+    handle_inf: true
+    handle_nan: median
+    scaler: standard
+
+federated:
+  num_clients: 3
+  iid:
+    enabled: true
+  non_iid:
+    enabled: true
+    alpha: 0.3
+  attack_subset:
+    enabled: false
+    assignment: {}

@@ -1,0 +1,112 @@
+[
+  {
+    "sample_id": 0,
+    "is_anomaly": true,
+    "anomaly_score": 2.4792,
+    "recommended_action": "BLOCK_IP",
+    "top_drivers": [
+      "Fwd IAT Min (0.4948)",
+      "Bwd Packet Length Std (0.4114)",
+      "Fwd Packet Length Mean (0.3569)"
+    ]
+  },
+  {
+    "sample_id": 1,
+    "is_anomaly": false,
+    "anomaly_score": 0.4175,
+    "recommended_action": "PASS",
+    "top_drivers": [
+      "Total Length of Bwd Packets (0.0584)",
+      "Fwd IAT Max (0.0302)",
+      "Fwd IAT Std (-0.0150)"
+    ]
+  },
+  {
+    "sample_id": 2,
+    "is_anomaly": false,
+    "anomaly_score": 0.3522,
+    "recommended_action": "PASS",
+    "top_drivers": [
+      "Bwd IAT Max (0.0202)",
+      "Bwd IAT Mean (-0.0153)",
+      "Fwd IAT Max (-0.0151)"
+    ]
+  },
+  {
+    "sample_id": 3,
+    "is_anomaly": false,
+    "anomaly_score": 0.3967,
+    "recommended_action": "PASS",
+    "top_drivers": [
+      "Flow IAT Std (0.0235)",
+      "Bwd Packet Length Mean (-0.0198)",
+      "Fwd IAT Mean (0.0189)"
+    ]
+  },
+  {
+    "sample_id": 4,
+    "is_anomaly": false,
+    "anomaly_score": 0.2973,
+    "recommended_action": "PASS",
+    "top_drivers": [
+      "Fwd IAT Max (-0.0106)",
+      "Fwd IAT Std (-0.0096)",
+      "Bwd Packet Length Std (-0.0084)"
+    ]
+  },
+  {
+    "sample_id": 5,
+    "is_anomaly": false,
+    "anomaly_score": 0.3729,
+    "recommended_action": "PASS",
+    "top_drivers": [
+      "Fwd Packet Length Mean (0.0445)",
+      "Total Length of Fwd Packets (-0.0149)",
+      "Fwd IAT Mean (-0.0135)"
+    ]
+  },
+  {
+    "sample_id": 6,
+    "is_anomaly": true,
+    "anomaly_score": 3.3285,
+    "recommended_action": "BLOCK_IP",
+    "top_drivers": [
+      "Fwd Packet Length Mean (0.5802)",
+      "Total Length of Bwd Packets (0.5133)",
+      "Bwd IAT Total (0.3918)"
+    ]
+  },
+  {
+    "sample_id": 7,
+    "is_anomaly": false,
+    "anomaly_score": 0.3853,
+    "recommended_action": "PASS",
+    "top_drivers": [
+      "Bwd IAT Mean (-0.0214)",
+      "Fwd Packet Length Min (-0.0182)",
+      "Flow IAT Min (0.0150)"
+    ]
+  },
+  {
+    "sample_id": 8,
+    "is_anomaly": true,
+    "anomaly_score": 3.0289,
+    "recommended_action": "BLOCK_IP",
+    "top_drivers": [
+      "Total Length of Fwd Packets (0.6117)",
+      "Bwd IAT Total (0.4070)",
+      "Fwd IAT Max (0.3252)"
+    ]
+  },
+  {
+    "sample_id": 9,
+    "is_anomaly": false,
+    "anomaly_score": 0.6132,
+    "recommended_action": "PASS",
+    "top_drivers": [
+      "Bwd IAT Std (0.3387)",
+      "Bwd IAT Mean (-0.0176)",
+      "Total Length of Fwd Packets (-0.0143)"
+    ]
+  }
+]

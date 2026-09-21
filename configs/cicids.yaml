@@ -1,0 +1,70 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# FGI-XAD  CICIDS-2017 Dataset Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+
+dataset:
+  name: CICIDS2017
+  raw_dir: data/raw/CICIDS2017      # drop CSVs here
+  processed_dir: data/processed/cicids
+  partitions_dir: data/partitions/cicids
+
+  # Expected CSV file name patterns inside raw_dir
+  # The loader globs for *.csv (case-insensitive)
+  file_pattern: "*.csv"
+
+  # Column that carries the traffic label
+  label_column: "Label"             # loader strips whitespace from raw columns
+
+  # Binary mode: "BENIGN" → 0, everything else → 1
+  # Multiclass mode: each attack type gets its own integer
+  label_mode: binary                # binary | multiclass
+
+  # Name of the benign/normal class in the raw label column
+  benign_label: "BENIGN"
+
+  # Columns that are always dropped before processing
+  drop_columns:
+    - "Flow ID"
+    - "Source IP"
+    - "Destination IP"
+    - " Timestamp"
+
+  # Train / Validation / Test fractions (must sum to 1.0)
+  splits:
+    train: 0.70
+    val:   0.15
+    test:  0.15
+
+  # Stratify splits on the label column
+  stratify: true
+
+  # Feature selection
+  feature_selection:
+    method: variance_mutual_info    # variance_mutual_info | none
+    variance_threshold: 0.01
+    top_k_features: 60             # select top-K by mutual information
+                                   # set to null to keep all after variance filter
+
+  # Preprocessing
+  preprocessing:
+    handle_inf: true               # replace ±Inf with NaN, then impute
+    handle_nan: median             # median | mean | drop
+    scaler: standard               # standard | minmax | robust
+
+# Federated partitioning defaults for CICIDS2017
+federated:
+  num_clients: 5
+
+  iid:
+    enabled: true
+
+  non_iid:
+    enabled: true
+    alpha: 0.5                     # Dirichlet concentration; lower → more heterogeneous
+
+  attack_subset:
+    enabled: true
+    # Each client index maps to a list of attack label strings it will see
+    # (remaining benign traffic is distributed uniformly)
+    # Populated automatically by partitioning.py if left empty
+    assignment: {}

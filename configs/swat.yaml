@@ -1,0 +1,44 @@
+# ──────────────────────────────────────────────────────────────────────────────
+# FGI-XAD  SWaT Dataset Configuration
+# ──────────────────────────────────────────────────────────────────────────────
+
+dataset:
+  name: SWaT
+  raw_dir: data/raw/SWaT
+  processed_dir: data/processed/swat
+  partitions_dir: data/partitions/swat
+
+  file_pattern: "*.csv"
+  label_column: "Normal/Attack"
+  label_mode: binary
+  benign_label: "Normal"
+
+  drop_columns: []
+
+  splits:
+    train: 0.70
+    val:   0.15
+    test:  0.15
+
+  stratify: true
+
+  feature_selection:
+    method: variance_mutual_info
+    variance_threshold: 0.001
+    top_k_features: null          # keep all after variance filter
+
+  preprocessing:
+    handle_inf: true
+    handle_nan: median
+    scaler: standard
+
+federated:
+  num_clients: 3
+  iid:
+    enabled: true
+  non_iid:
+    enabled: true
+    alpha: 0.3
+  attack_subset:
+    enabled: false
+    assignment: {}

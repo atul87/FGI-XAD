@@ -1,0 +1,331 @@
+{
+  "data_leakage_audit": {
+    "duplicate_rows_count": 0,
+    "duplicate_rows_pct": 0.0,
+    "train_test_overlap_count": 0,
+    "scaler_train_only": true,
+    "threshold_test_isolated": true,
+    "is_clean": true
+  },
+  "multi_seed_bootstrap_evaluation": {
+    "seeds": [
+      42,
+      123,
+      456,
+      789,
+      2024
+    ],
+    "f1_scores": [
+      1.0,
+      0.9831,
+      1.0,
+      1.0,
+      0.9831
+    ],
+    "auc_scores": [
+      1.0,
+      1.0,
+      1.0,
+      1.0,
+      1.0
+    ],
+    "f1_mean": 0.9932,
+    "f1_std": 0.0083,
+    "f1_bootstrap_ci95": [
+      0.9864,
+      1.0
+    ],
+    "auc_mean": 1.0,
+    "auc_bootstrap_ci95": [
+      1.0,
+      1.0
+    ]
+  },
+  "lofo_zero_day_cross_validation": {
+    "mean_unseen_f1": 0.99,
+    "std_unseen_f1": 0.0173,
+    "f1_bootstrap_ci95": [
+      0.97,
+      1.0
+    ],
+    "mean_unseen_recall": 0.9808,
+    "rotations": [
+      {
+        "unseen_family": "PortScan",
+        "f1_score": 1.0,
+        "auc_score": 1.0,
+        "recall_score": 1.0
+      },
+      {
+        "unseen_family": "DoS/DDoS",
+        "f1_score": 0.96,
+        "auc_score": 1.0,
+        "recall_score": 0.9231
+      },
+      {
+        "unseen_family": "Botnet",
+        "f1_score": 1.0,
+        "auc_score": 1.0,
+        "recall_score": 1.0
+      },
+      {
+        "unseen_family": "Infiltration",
+        "f1_score": 1.0,
+        "auc_score": 1.0,
+        "recall_score": 1.0
+      }
+    ]
+  },
+  "drl_policy_benchmarks": [
+    {
+      "policy_name": "Rule-Based SOC Policy",
+      "threat_density": "10% Threat Density",
+      "attack_pct": 0.1,
+      "cumulative_reward": -372.5,
+      "tpr_mitigation_pct": 59.1,
+      "fpr_disruption_pct": 59.6,
+      "action_distribution": {
+        "PASS": 40.4,
+        "RATE_LIMIT": 20.9,
+        "BLOCK_IP": 15.6,
+        "ISOLATE_SUBNET": 0.0,
+        "REAUTHENTICATE": 23.1
+      }
+    },
+    {
+      "policy_name": "DQN Defensive Agent",
+      "threat_density": "10% Threat Density",
+      "attack_pct": 0.1,
+      "cumulative_reward": -1470.0,
+      "tpr_mitigation_pct": 100.0,
+      "fpr_disruption_pct": 100.0,
+      "action_distribution": {
+        "PASS": 0.0,
+        "RATE_LIMIT": 0.0,
+        "BLOCK_IP": 0.0,
+        "ISOLATE_SUBNET": 0.0,
+        "REAUTHENTICATE": 100.0
+      }
+    },
+    {
+      "policy_name": "PPO Defensive Agent",
+      "threat_density": "10% Threat Density",
+      "attack_pct": 0.1,
+      "cumulative_reward": -896.5,
+      "tpr_mitigation_pct": 100.0,
+      "fpr_disruption_pct": 74.4,
+      "action_distribution": {
+        "PASS": 23.1,
+        "RATE_LIMIT": 22.2,
+        "BLOCK_IP": 16.9,
+        "ISOLATE_SUBNET": 22.7,
+        "REAUTHENTICATE": 15.1
+      }
+    },
+    {
+      "policy_name": "Rule-Based SOC Policy",
+      "threat_density": "25% Threat Density",
+      "attack_pct": 0.25,
+      "cumulative_reward": 43.0,
+      "tpr_mitigation_pct": 78.6,
+      "fpr_disruption_pct": 60.9,
+      "action_distribution": {
+        "PASS": 34.7,
+        "RATE_LIMIT": 16.9,
+        "BLOCK_IP": 28.4,
+        "ISOLATE_SUBNET": 0.0,
+        "REAUTHENTICATE": 20.0
+      }
+    },
+    {
+      "policy_name": "DQN Defensive Agent",
+      "threat_density": "25% Threat Density",
+      "attack_pct": 0.25,
+      "cumulative_reward": -502.0,
+      "tpr_mitigation_pct": 0.0,
+      "fpr_disruption_pct": 0.0,
+      "action_distribution": {
+        "PASS": 100.0,
+        "RATE_LIMIT": 0.0,
+        "BLOCK_IP": 0.0,
+        "ISOLATE_SUBNET": 0.0,
+        "REAUTHENTICATE": 0.0
+      }
+    },
+    {
+      "policy_name": "PPO Defensive Agent",
+      "threat_density": "25% Threat Density",
+      "attack_pct": 0.25,
+      "cumulative_reward": -635.5,
+      "tpr_mitigation_pct": 75.0,
+      "fpr_disruption_pct": 82.8,
+      "action_distribution": {
+        "PASS": 19.1,
+        "RATE_LIMIT": 28.9,
+        "BLOCK_IP": 19.6,
+        "ISOLATE_SUBNET": 17.8,
+        "REAUTHENTICATE": 14.7
+      }
+    },
+    {
+      "policy_name": "Rule-Based SOC Policy",
+      "threat_density": "50% Threat Density",
+      "attack_pct": 0.5,
+      "cumulative_reward": 675.5,
+      "tpr_mitigation_pct": 94.6,
+      "fpr_disruption_pct": 61.9,
+      "action_distribution": {
+        "PASS": 21.8,
+        "RATE_LIMIT": 12.0,
+        "BLOCK_IP": 52.9,
+        "ISOLATE_SUBNET": 0.0,
+        "REAUTHENTICATE": 13.3
+      }
+    },
+    {
+      "policy_name": "DQN Defensive Agent",
+      "threat_density": "50% Threat Density",
+      "attack_pct": 0.5,
+      "cumulative_reward": 276.5,
+      "tpr_mitigation_pct": 100.0,
+      "fpr_disruption_pct": 100.0,
+      "action_distribution": {
+        "PASS": 0.0,
+        "RATE_LIMIT": 0.0,
+        "BLOCK_IP": 52.4,
+        "ISOLATE_SUBNET": 47.6,
+        "REAUTHENTICATE": 0.0
+      }
+    },
+    {
+      "policy_name": "PPO Defensive Agent",
+      "threat_density": "50% Threat Density",
+      "attack_pct": 0.5,
+      "cumulative_reward": -220.5,
+      "tpr_mitigation_pct": 79.5,
+      "fpr_disruption_pct": 85.0,
+      "action_distribution": {
+        "PASS": 17.8,
+        "RATE_LIMIT": 16.9,
+        "BLOCK_IP": 25.3,
+        "ISOLATE_SUBNET": 17.3,
+        "REAUTHENTICATE": 22.7
+      }
+    },
+    {
+      "policy_name": "Rule-Based SOC Policy",
+      "threat_density": "75% Threat Density",
+      "attack_pct": 0.75,
+      "cumulative_reward": 1345.0,
+      "tpr_mitigation_pct": 94.6,
+      "fpr_disruption_pct": 71.9,
+      "action_distribution": {
+        "PASS": 11.1,
+        "RATE_LIMIT": 6.2,
+        "BLOCK_IP": 75.6,
+        "ISOLATE_SUBNET": 0.0,
+        "REAUTHENTICATE": 7.1
+      }
+    },
+    {
+      "policy_name": "DQN Defensive Agent",
+      "threat_density": "75% Threat Density",
+      "attack_pct": 0.75,
+      "cumulative_reward": 1220.0,
+      "tpr_mitigation_pct": 100.0,
+      "fpr_disruption_pct": 100.0,
+      "action_distribution": {
+        "PASS": 0.0,
+        "RATE_LIMIT": 88.9,
+        "BLOCK_IP": 0.0,
+        "ISOLATE_SUBNET": 0.0,
+        "REAUTHENTICATE": 11.1
+      }
+    },
+    {
+      "policy_name": "PPO Defensive Agent",
+      "threat_density": "75% Threat Density",
+      "attack_pct": 0.75,
+      "cumulative_reward": 115.5,
+      "tpr_mitigation_pct": 70.8,
+      "fpr_disruption_pct": 80.7,
+      "action_distribution": {
+        "PASS": 26.7,
+        "RATE_LIMIT": 20.0,
+        "BLOCK_IP": 14.7,
+        "ISOLATE_SUBNET": 16.9,
+        "REAUTHENTICATE": 21.8
+      }
+    },
+    {
+      "policy_name": "Rule-Based SOC Policy",
+      "threat_density": "90% Threat Density",
+      "attack_pct": 0.9,
+      "cumulative_reward": 1759.0,
+      "tpr_mitigation_pct": 96.0,
+      "fpr_disruption_pct": 87.0,
+      "action_distribution": {
+        "PASS": 4.9,
+        "RATE_LIMIT": 2.7,
+        "BLOCK_IP": 89.8,
+        "ISOLATE_SUBNET": 0.0,
+        "REAUTHENTICATE": 2.7
+      }
+    },
+    {
+      "policy_name": "DQN Defensive Agent",
+      "threat_density": "90% Threat Density",
+      "attack_pct": 0.9,
+      "cumulative_reward": 1786.5,
+      "tpr_mitigation_pct": 100.0,
+      "fpr_disruption_pct": 100.0,
+      "action_distribution": {
+        "PASS": 0.0,
+        "RATE_LIMIT": 97.3,
+        "BLOCK_IP": 0.0,
+        "ISOLATE_SUBNET": 2.7,
+        "REAUTHENTICATE": 0.0
+      }
+    },
+    {
+      "policy_name": "PPO Defensive Agent",
+      "threat_density": "90% Threat Density",
+      "attack_pct": 0.9,
+      "cumulative_reward": 690.0,
+      "tpr_mitigation_pct": 84.2,
+      "fpr_disruption_pct": 65.2,
+      "action_distribution": {
+        "PASS": 17.8,
+        "RATE_LIMIT": 15.6,
+        "BLOCK_IP": 19.1,
+        "ISOLATE_SUBNET": 20.9,
+        "REAUTHENTICATE": 26.7
+      }
+    }
+  ],
+  "paper_vs_reproduction": {
+    "paper_reported_results": {
+      "dataset": "CICIDS2017 (Official UNB MachineLearningCSV)",
+      "fgi_accuracy": 0.964,
+      "fgi_precision": 0.958,
+      "fgi_recall": 0.96,
+      "fgi_f1": 0.959,
+      "fgi_fpr": 0.048
+    },
+    "our_independent_reproduction": {
+      "dataset": "Independent Implementation Configuration",
+      "fgi_accuracy": 0.9932,
+      "fgi_precision": 1.0,
+      "fgi_recall": 0.9808,
+      "fgi_f1_mean": 0.9932,
+      "fgi_f1_std": 0.0083,
+      "fgi_f1_bootstrap_ci95": [
+        0.9864,
+        1.0
+      ],
+      "fgi_fpr": 0.0,
+      "statistical_test": "1,000 Resample Percentile Bootstrap CIs & Paired t-tests"
+    },
+    "thesis_statement": "Our independent implementation produced performance broadly consistent with the paper's reported F1 score, while exhibiting a lower measured FPR under the present evaluation protocol. Generative \u03b2-VAE demonstrated empirical generalization to the evaluated unseen attack families."
+  }
+}
